@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#1a1a2e">
+  <title>Таблица Шульте</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- СТАРТ -->
+  <div id="start-screen" class="screen active">
+    <div class="card">
+      <div class="logo">
+        <span class="logo-n">99</span>
+        <span class="logo-t">ТАБЛИЦА<br><small>ШУЛЬТЕ</small></span>
+      </div>
+      <p class="desc">Нажимайте числа от <b>1</b> до <b>99</b> по порядку.<br>Три ошибки — игра останавливается.</p>
+      <button id="btn-start" class="cta">СТАРТ</button>
+      <div class="rec-wrap">
+        <div class="rec-hdr">▲ РЕКОРДЫ</div>
+        <ul id="rec-main" class="rec-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ИГРА -->
+  <div id="game-screen" class="screen">
+    <div id="hud">
+      <div id="hud-timer">00:00</div>
+      <div id="hud-next"><span class="nlabel">ИЩИТЕ</span><span id="next-num">1</span></div>
+      <div id="hud-hearts">
+        <svg class="heart" id="h1" viewBox="0 0 20 18"><path d="M10 17S1 11.3 1 5.5A4.5 4.5 0 0 1 10 2.9 4.5 4.5 0 0 1 19 5.5C19 11.3 10 17 10 17z"/></svg>
+        <svg class="heart" id="h2" viewBox="0 0 20 18"><path d="M10 17S1 11.3 1 5.5A4.5 4.5 0 0 1 10 2.9 4.5 4.5 0 0 1 19 5.5C19 11.3 10 17 10 17z"/></svg>
+        <svg class="heart" id="h3" viewBox="0 0 20 18"><path d="M10 17S1 11.3 1 5.5A4.5 4.5 0 0 1 10 2.9 4.5 4.5 0 0 1 19 5.5C19 11.3 10 17 10 17z"/></svg>
+      </div>
+    </div>
+    <div id="board-wrap">
+      <!-- SVG board injected by JS -->
+      <div id="board-container"></div>
+    </div>
+    <div id="warn" role="alert"></div>
+  </div>
+
+  <!-- РЕЗУЛЬТАТ -->
+  <div id="result-screen" class="screen">
+    <div class="card">
+      <div id="res-icon" class="res-icon"></div>
+      <h2 id="res-title"></h2>
+      <div id="res-info"></div>
+      <div class="res-btns">
+        <button class="cta cta-sm" onclick="G.start()">ЕЩЁ РАЗ</button>
+        <button class="ghost" onclick="G.home()">НА ГЛАВНУЮ</button>
+      </div>
+      <div class="rec-wrap">
+        <div class="rec-hdr">▲ РЕКОРДЫ</div>
+        <ul id="rec-result" class="rec-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
