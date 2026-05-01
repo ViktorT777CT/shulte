@@ -25,20 +25,26 @@
   <!-- СТАРТ -->
   <div id="start-screen" class="screen active">
     <div class="card">
-      <button id="btn-lang" class="btn-lang">EN</button>
-      <div class="logo">
-        <span class="logo-n">99</span>
-        <span class="logo-t"><span id="logo-t-text">ТАБЛИЦА</span><br><small id="logo-s-text">ШУЛЬТЕ</small></span>
+      <!-- левая колонка: бренд + инфо -->
+      <div class="card-left">
+        <button id="btn-lang" class="btn-lang">EN</button>
+        <div class="logo">
+          <span class="logo-n">99</span>
+          <span class="logo-t"><span id="logo-t-text">ТАБЛИЦА</span><br><small id="logo-s-text">ШУЛЬТЕ</small></span>
+        </div>
+        <p class="desc" id="game-desc">Нажимайте числа от <b>1</b> до <b>99</b> по порядку.</p>
+        <div class="lives-info">
+          <span class="li-hearts">♥ ♥ ♥</span>
+          <span class="li-text" id="lives-hint">У вас 3 жизни — трижды ошибётесь, и игра закончится</span>
+        </div>
       </div>
-      <p class="desc" id="game-desc">Нажимайте числа от <b>1</b> до <b>99</b> по порядку.</p>
-      <div class="lives-info">
-        <span class="li-hearts">♥ ♥ ♥</span>
-        <span class="li-text" id="lives-hint">У вас 3 жизни — трижды ошибётесь, и игра закончится</span>
-      </div>
-      <button id="btn-start" class="cta">СТАРТ</button>
-      <div class="rec-wrap">
-        <div class="rec-hdr">▲ РЕКОРДЫ</div>
-        <ul id="rec-main" class="rec-list"></ul>
+      <!-- правая колонка: старт + рекорды -->
+      <div class="card-right">
+        <button id="btn-start" class="cta">СТАРТ</button>
+        <div class="rec-wrap">
+          <div class="rec-hdr">▲ РЕКОРДЫ</div>
+          <ul id="rec-main" class="rec-list"></ul>
+        </div>
       </div>
     </div>
   </div>
