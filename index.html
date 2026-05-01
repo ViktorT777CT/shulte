@@ -8,20 +8,33 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#1a1a2e">
   <title>Таблица Шульте</title>
+  <meta name="format-detection" content="telephone=no">
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+  <!-- PORTRAIT LOCK: показывается только на телефонах в вертикальном положении -->
+  <div id="portrait-lock">
+    <span class="pl-phone">📱</span>
+    <p class="pl-txt" id="pl-text">Поверните телефон горизонтально</p>
+  </div>
+
   <!-- СТАРТ -->
   <div id="start-screen" class="screen active">
     <div class="card">
+      <button id="btn-lang" class="btn-lang">EN</button>
       <div class="logo">
         <span class="logo-n">99</span>
-        <span class="logo-t">ТАБЛИЦА<br><small>ШУЛЬТЕ</small></span>
+        <span class="logo-t"><span id="logo-t-text">ТАБЛИЦА</span><br><small id="logo-s-text">ШУЛЬТЕ</small></span>
       </div>
-      <p class="desc">Нажимайте числа от <b>1</b> до <b>99</b> по порядку.<br>Три ошибки — игра останавливается.</p>
+      <p class="desc" id="game-desc">Нажимайте числа от <b>1</b> до <b>99</b> по порядку.</p>
+      <div class="lives-info">
+        <span class="li-hearts">♥ ♥ ♥</span>
+        <span class="li-text" id="lives-hint">У вас 3 жизни — трижды ошибётесь, и игра закончится</span>
+      </div>
       <button id="btn-start" class="cta">СТАРТ</button>
       <div class="rec-wrap">
         <div class="rec-hdr">▲ РЕКОРДЫ</div>
@@ -34,7 +47,7 @@
   <div id="game-screen" class="screen">
     <div id="hud">
       <div id="hud-timer">00:00</div>
-      <div id="hud-next"><span class="nlabel">ИЩИТЕ</span><span id="next-num">1</span></div>
+      <div id="hud-next"><span class="nlabel" id="hud-label">ИЩИТЕ</span><span id="next-num">1</span></div>
       <div id="hud-hearts">
         <svg class="heart" id="h1" viewBox="0 0 20 18"><path d="M10 17S1 11.3 1 5.5A4.5 4.5 0 0 1 10 2.9 4.5 4.5 0 0 1 19 5.5C19 11.3 10 17 10 17z"/></svg>
         <svg class="heart" id="h2" viewBox="0 0 20 18"><path d="M10 17S1 11.3 1 5.5A4.5 4.5 0 0 1 10 2.9 4.5 4.5 0 0 1 19 5.5C19 11.3 10 17 10 17z"/></svg>
@@ -55,8 +68,8 @@
       <h2 id="res-title"></h2>
       <div id="res-info"></div>
       <div class="res-btns">
-        <button class="cta cta-sm" onclick="G.start()">ЕЩЁ РАЗ</button>
-        <button class="ghost" onclick="G.home()">НА ГЛАВНУЮ</button>
+        <button class="cta cta-sm" id="btn-again" onclick="G.start()">ЕЩЁ РАЗ</button>
+        <button class="ghost" id="btn-home" onclick="G.home()">НА ГЛАВНУЮ</button>
       </div>
       <div class="rec-wrap">
         <div class="rec-hdr">▲ РЕКОРДЫ</div>
